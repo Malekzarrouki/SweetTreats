@@ -1,0 +1,7 @@
+{
+  "name": "sweet-treats",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
