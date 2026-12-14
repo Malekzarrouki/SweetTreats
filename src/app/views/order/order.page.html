@@ -9,5 +9,26 @@
       <ion-label>Choose your sweet:</ion-label>
     </ion-row>
 
+    <!-- Boutons radio demandes dans le sujet, non presentes dans le cours -->
+    <ion-radio-group [(ngModel)]="selectedProduct">
+
+      <ion-row>
+        <ion-radio value="pancake">Pancake</ion-radio>
+      </ion-row>
+
+      <ion-row>
+        <ion-radio value="waffle">Waffle</ion-radio>
+      </ion-row>
+
+      <ion-row>
+        <ion-radio value="churros">Churros</ion-radio>
+      </ion-row>
+
+    </ion-radio-group>
+
+    <ion-row>
+      <ion-label>Selected: {{ selectedProduct }}</ion-label>
+    </ion-row>
+
   </ion-grid>
 </ion-content>
