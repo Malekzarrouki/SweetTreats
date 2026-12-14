@@ -9,19 +9,21 @@
       <ion-label>Choose your sweet:</ion-label>
     </ion-row>
 
-    <!-- Boutons radio demandes dans le sujet, non presentes dans le cours -->
     <ion-radio-group [(ngModel)]="selectedProduct">
 
-      <ion-row>
+      <ion-row class="sweet-product">
         <ion-radio value="pancake">Pancake</ion-radio>
+        <img src="assets/images/pancake.png" alt="Pancake" class="sweet-image">
       </ion-row>
 
-      <ion-row>
+      <ion-row class="sweet-product">
         <ion-radio value="waffle">Waffle</ion-radio>
+        <img src="assets/images/waffle.jpg" alt="Waffle" class="sweet-image">
       </ion-row>
 
-      <ion-row>
+      <ion-row class="sweet-product">
         <ion-radio value="churros">Churros</ion-radio>
+        <img src="assets/images/churros.png" alt="Churros" class="sweet-image">
       </ion-row>
 
     </ion-radio-group>
@@ -65,7 +67,6 @@
     </ion-row>
 
     <ion-radio-group [(ngModel)]="selectedTopping">
-
       <ion-row>
         <ion-radio value="none">None</ion-radio>
       </ion-row>
@@ -77,7 +78,6 @@
       <ion-row>
         <ion-radio value="chocolate">Chocolate</ion-radio>
       </ion-row>
-
       <ion-row>
         <ion-radio
           value="jam"
