@@ -1,6 +1,68 @@
-.sweet-product {
+/* Fond de l'application */
+.sweet-content {
+  --background: #fff8f1;
+}
+
+/* Contenu principal */
+.sweet-container {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* En-tête */
+.sweet-header {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.sweet-title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #854d32;
+}
+
+.sweet-subtitle {
+  font-size: 15px;
+  color: #8e7568;
+  margin-top: 8px;
+}
+
+/* Sections */
+.sweet-section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  border: 1px solid #f1e0d4;
+}
+
+.section-title {
+  display: block;
+  font-size: 19px;
+  font-weight: bold;
+  color: #854d32;
+  margin-bottom: 18px;
+}
+
+/* Produits */
+.sweet-product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 12px;
+  padding: 10px 15px;
+
+  background: #fff9f4;
+  border: 1px solid #f1e0d4;
+  border-radius: 12px;
+}
+
+.sweet-product ion-radio {
+  flex: 1;
 }
 
 .sweet-image {
@@ -8,4 +70,71 @@
   height: 75px;
   object-fit: contain;
   margin-left: 15px;
+}
+
+/* Options */
+.option-row {
+  margin-bottom: 15px;
+}
+
+.option-title {
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+/* Portions de churros */
+.churros-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.churros-count {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.churros-controls ion-button {
+  --background: #bf7650;
+  --border-radius: 10px;
+}
+
+/* Garnitures */
+.topping-row {
+  margin-bottom: 12px;
+}
+
+/* Prix et validation */
+.sweet-footer {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #f1e0d4;
+  margin-bottom: 20px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.total-label {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.total-price {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ad5934;
+}
+
+.validate-button {
+  --background: #ad5934;
+  --border-radius: 12px;
+
+  height: 48px;
+  font-weight: bold;
 }

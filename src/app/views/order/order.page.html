@@ -1,124 +1,194 @@
-<ion-content>
-  <ion-grid class="ion-padding">
+<ion-content class="sweet-content">
 
-    <ion-row>
-      <ion-label>Sweet Treats</ion-label>
+  <ion-grid class="ion-padding sweet-container">
+
+    <!-- Titre principal -->
+    <ion-row class="sweet-header">
+      <ion-label class="sweet-title">Sweet Treats</ion-label>
+      <ion-label class="sweet-subtitle">
+        Create your own sweet treat!
+      </ion-label>
     </ion-row>
 
-    <ion-row>
-      <ion-label>Choose your sweet:</ion-label>
-    </ion-row>
 
-    <ion-radio-group [(ngModel)]="selectedProduct">
+    <!-- Choix du produit -->
+    <div class="sweet-section">
 
-      <ion-row class="sweet-product">
-        <ion-radio value="pancake">Pancake</ion-radio>
-        <img src="assets/images/pancake.png" alt="Pancake" class="sweet-image">
+      <ion-row>
+        <ion-label class="section-title">
+          Choose your sweet
+        </ion-label>
       </ion-row>
 
-      <ion-row class="sweet-product">
-        <ion-radio value="waffle">Waffle</ion-radio>
-        <img src="assets/images/waffle.jpg" alt="Waffle" class="sweet-image">
+      <ion-radio-group [(ngModel)]="selectedProduct">
+
+        <ion-row class="sweet-product">
+          <ion-radio value="pancake">Pancake</ion-radio>
+          <img
+            src="assets/images/pancake.png"
+            alt="Pancake"
+            class="sweet-image">
+        </ion-row>
+
+        <ion-row class="sweet-product">
+          <ion-radio value="waffle">Waffle</ion-radio>
+          <img
+            src="assets/images/waffle.jpg"
+            alt="Waffle"
+            class="sweet-image">
+        </ion-row>
+
+        <ion-row class="sweet-product">
+          <ion-radio value="churros">Churros</ion-radio>
+          <img
+            src="assets/images/churros.png"
+            alt="Churros"
+            class="sweet-image">
+        </ion-row>
+
+      </ion-radio-group>
+
+    </div>
+
+
+    <!-- Options du produit -->
+    <div class="sweet-section">
+
+      <ion-row>
+        <ion-label class="section-title">
+          Customize your sweet
+        </ion-label>
       </ion-row>
 
-      <ion-row class="sweet-product">
-        <ion-radio value="churros">Churros</ion-radio>
-        <img src="assets/images/churros.png" alt="Churros" class="sweet-image">
+      <ion-row class="option-row">
+        <ion-checkbox
+          labelPlacement="end"
+          [(ngModel)]="kingSize"
+          [disabled]="selectedProduct !== 'pancake'"
+          ngDefaultControl>
+          King Size
+        </ion-checkbox>
       </ion-row>
 
-    </ion-radio-group>
+      <ion-row>
+        <ion-label class="option-title">
+          Churros portion
+        </ion-label>
+      </ion-row>
 
-    <ion-row>
-      <ion-checkbox
-        labelPlacement="end"
-        [(ngModel)]="kingSize"
-        [disabled]="selectedProduct !== 'pancake'"
-        ngDefaultControl>
-        King Size
-      </ion-checkbox>
-    </ion-row>
+      <ion-row class="churros-controls">
 
-    <ion-row>
-      <ion-label>Churros portion:</ion-label>
-    </ion-row>
+        <ion-button
+          (click)="changeChurrosCount(-5)"
+          [disabled]="selectedProduct !== 'churros' || churrosCount <= 5">
+          -
+        </ion-button>
 
-    <ion-row>
+        <ion-label class="churros-count">
+          {{ churrosCount }} churros
+        </ion-label>
+
+        <ion-button
+          (click)="changeChurrosCount(5)"
+          [disabled]="selectedProduct !== 'churros' || churrosCount >= 15">
+          +
+        </ion-button>
+
+      </ion-row>
+
+    </div>
+
+
+    <!-- Garnitures -->
+    <div class="sweet-section">
+
+      <ion-row>
+        <ion-label class="section-title">
+          Choose your topping
+        </ion-label>
+      </ion-row>
+
+      <ion-radio-group [(ngModel)]="selectedTopping">
+
+        <ion-row class="topping-row">
+          <ion-radio value="none">None</ion-radio>
+        </ion-row>
+
+        <ion-row class="topping-row">
+          <ion-radio value="sugar">Sugar</ion-radio>
+        </ion-row>
+
+        <ion-row class="topping-row">
+          <ion-radio value="chocolate">Chocolate</ion-radio>
+        </ion-row>
+
+        <ion-row class="topping-row">
+          <ion-radio
+            value="jam"
+            [disabled]="selectedProduct === 'churros'">
+            Jam
+          </ion-radio>
+        </ion-row>
+
+      </ion-radio-group>
+
+    </div>
+
+
+    <!-- Suppléments -->
+    <div class="sweet-section">
+
+      <ion-row>
+        <ion-label class="section-title">
+          Extras
+        </ion-label>
+      </ion-row>
+
+      <ion-row class="option-row">
+        <ion-checkbox
+          labelPlacement="end"
+          [(ngModel)]="whippedCream"
+          [disabled]="selectedProduct === 'churros'"
+          ngDefaultControl>
+          Whipped Cream
+        </ion-checkbox>
+      </ion-row>
+
+      <ion-row class="option-row">
+        <ion-checkbox
+          labelPlacement="end"
+          [(ngModel)]="hazelnuts"
+          [disabled]="selectedProduct === 'churros'"
+          ngDefaultControl>
+          Hazelnuts
+        </ion-checkbox>
+      </ion-row>
+
+    </div>
+
+
+    <!-- Prix total et validation -->
+    <div class="sweet-footer">
+
+      <ion-row class="total-row">
+        <ion-label class="total-label">
+          Total
+        </ion-label>
+
+        <ion-label class="total-price">
+          {{ totalPrice }} €
+        </ion-label>
+      </ion-row>
+
       <ion-button
-        (click)="changeChurrosCount(-5)"
-        [disabled]="selectedProduct !== 'churros' || churrosCount <= 5">
-        -
-      </ion-button>
-
-      <ion-label>{{ churrosCount }} churros</ion-label>
-
-      <ion-button
-        (click)="changeChurrosCount(5)"
-        [disabled]="selectedProduct !== 'churros' || churrosCount >= 15">
-        +
-      </ion-button>
-    </ion-row>
-
-    <ion-row>
-      <ion-label>Selected: {{ selectedProduct }}</ion-label>
-    </ion-row>
-
-    <ion-row>
-      <ion-label>Choose your topping:</ion-label>
-    </ion-row>
-
-    <ion-radio-group [(ngModel)]="selectedTopping">
-      <ion-row>
-        <ion-radio value="none">None</ion-radio>
-      </ion-row>
-
-      <ion-row>
-        <ion-radio value="sugar">Sugar</ion-radio>
-      </ion-row>
-
-      <ion-row>
-        <ion-radio value="chocolate">Chocolate</ion-radio>
-      </ion-row>
-      <ion-row>
-        <ion-radio
-          value="jam"
-          [disabled]="selectedProduct === 'churros'">
-          Jam
-        </ion-radio>
-      </ion-row>
-
-    </ion-radio-group>
-    <ion-row>
-      <ion-label>Extras:</ion-label>
-    </ion-row>
-
-    <ion-row>
-      <ion-checkbox
-        labelPlacement="end"
-        [(ngModel)]="whippedCream"
-        [disabled]="selectedProduct === 'churros'"
-        ngDefaultControl>
-        Whipped Cream
-      </ion-checkbox>
-    </ion-row>
-
-    <ion-row>
-      <ion-checkbox
-        labelPlacement="end"
-        [(ngModel)]="hazelnuts"
-        [disabled]="selectedProduct === 'churros'"
-        ngDefaultControl>
-        Hazelnuts
-      </ion-checkbox>
-    </ion-row>
-
-    <ion-row>
-      <ion-label>Total: {{ totalPrice }} €</ion-label>
-    </ion-row>
-    <ion-row>
-      <ion-button [routerLink]="['/summary']">
+        expand="block"
+        class="validate-button"
+        [routerLink]="['/summary']">
         Validate Order
       </ion-button>
-    </ion-row>
+
+    </div>
 
   </ion-grid>
+
 </ion-content>
