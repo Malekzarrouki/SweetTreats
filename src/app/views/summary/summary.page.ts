@@ -41,5 +41,13 @@ export class SummaryPage {
   get totalPrice(): number {
     return this.sweetPresenter.price;
   }
+  
   comment: string = '';
+
+  get mailtoLink(): string {
+    const body = this.sweetPresenter.buildEmailBody(this.comment);
+
+    return 'mailto:comment@sweet-treats.com?subject=Comment&body='
+        + encodeURIComponent(body);
+  }
 }

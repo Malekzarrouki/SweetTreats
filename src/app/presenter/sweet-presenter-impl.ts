@@ -104,4 +104,34 @@ export class SweetPresenterImpl extends SweetPresenter {
             hazelnuts: hazelnuts
         });
     }
+    override buildEmailBody(comment: string): string {
+        const order = this.sweetRepository.order;
+
+        let product = '* ' + order.product;
+
+        if (order.product === 'pancake') {
+            product += order.kingSize ? ' : king size' : ' : normal';
+        }
+        else if (order.product === 'churros') {
+            product += ' : ' + order.churrosCount;
+        }
+
+        let extras = 'none';
+
+        if (order.whippedCream && order.hazelnuts) {
+            extras = 'whipped cream, hazelnuts';
+        }
+        else if (order.whippedCream) {
+            extras = 'whipped cream';
+        }
+        else if (order.hazelnuts) {
+            extras = 'hazelnuts';
+        }
+
+        return 'My order:\n' +
+            product + '\n' +
+            '* topping : ' + order.topping + '\n' +
+            '* extras : ' + extras + '\n\n' +
+            'My comment:\n' + comment;
+    }
 }
