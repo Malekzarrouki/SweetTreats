@@ -30,7 +30,7 @@ export class SweetPresenterImpl extends SweetPresenter {
                 price = 300;
             }
             else if (order.churrosCount === 10) {
-                price = 500;
+                price = 550;
             }
             else if (order.churrosCount === 15) {
                 price =750;
@@ -74,7 +74,7 @@ export class SweetPresenterImpl extends SweetPresenter {
         let whippedCream = order.whippedCream;
         let hazelnuts = order.hazelnuts;
 
-        if (order.product === 'pancake') {
+        if (order.product !== 'pancake') {
             kingSize = false;
         }
 
