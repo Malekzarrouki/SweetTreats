@@ -27,6 +27,16 @@
     </ion-radio-group>
 
     <ion-row>
+      <ion-checkbox
+        labelPlacement="end"
+        [(ngModel)]="kingSize"
+        [disabled]="selectedProduct !== 'pancake'"
+        ngDefaultControl>
+        King Size
+      </ion-checkbox>
+    </ion-row>
+
+    <ion-row>
       <ion-label>Selected: {{ selectedProduct }}</ion-label>
     </ion-row>
 

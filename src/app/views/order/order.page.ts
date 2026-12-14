@@ -7,6 +7,7 @@ import {
   IonLabel,
   IonRadio,
   IonRadioGroup,
+  IonCheckbox
 } from '@ionic/angular';
 
 import { SweetPresenter } from '../../presenter/sweet-presenter';
@@ -23,6 +24,7 @@ import { SweetPresenter } from '../../presenter/sweet-presenter';
     IonLabel,
     IonRadio,
     IonRadioGroup,
+    IonCheckbox,
   ],
 })
 export class OrderPage {
@@ -39,6 +41,22 @@ export class OrderPage {
     this.sweetPresenter.updateOrder({
       product: product,
       kingSize: order.kingSize,
+      churrosCount: order.churrosCount,
+      topping: order.topping,
+      whippedCream: order.whippedCream,
+      hazelnuts: order.hazelnuts,
+    });
+  }
+  get kingSize(): boolean {
+  return this.sweetPresenter.order.kingSize;
+  }
+
+  set kingSize(value: boolean) {
+    const order = this.sweetPresenter.order;
+
+    this.sweetPresenter.updateOrder({
+      product: order.product,
+      kingSize: value,
       churrosCount: order.churrosCount,
       topping: order.topping,
       whippedCream: order.whippedCream,
