@@ -37,6 +37,26 @@
     </ion-row>
 
     <ion-row>
+      <ion-label>Churros portion:</ion-label>
+    </ion-row>
+
+    <ion-row>
+      <ion-button
+        (click)="changeChurrosCount(-5)"
+        [disabled]="selectedProduct !== 'churros' || churrosCount <= 5">
+        -
+      </ion-button>
+
+      <ion-label>{{ churrosCount }} churros</ion-label>
+
+      <ion-button
+        (click)="changeChurrosCount(5)"
+        [disabled]="selectedProduct !== 'churros' || churrosCount >= 15">
+        +
+      </ion-button>
+    </ion-row>
+
+    <ion-row>
       <ion-label>Selected: {{ selectedProduct }}</ion-label>
     </ion-row>
 
