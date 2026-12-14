@@ -131,4 +131,8 @@ export class OrderPage {
       hazelnuts: value,
     });
   }
+  
+  get totalPrice(): number {
+  return this.sweetPresenter.price;
+  }
 }
