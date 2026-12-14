@@ -2,12 +2,16 @@ import type { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
+    path: '',
+    redirectTo: 'order',
+    pathMatch: 'full',
   },
   {
-    path: '',
-    redirectTo: 'home',
-    pathMatch: 'full',
+    path: 'order',
+    loadComponent: () => import('./views/order/order.page').then((m) => m.OrderPage),
+  },
+  {
+    path: 'summary',
+    loadComponent: () => import('./views/summary/summary.page').then((m) => m.SummaryPage),
   },
 ];
