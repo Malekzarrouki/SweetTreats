@@ -30,7 +30,7 @@ export class SweetPresenterImpl extends SweetPresenter {
                 price = 300;
             }
             else if (order.churrosCount === 10) {
-                price = 500;
+                price = 550;
             }
             else if (order.churrosCount === 15) {
                 price =750;
@@ -74,7 +74,7 @@ export class SweetPresenterImpl extends SweetPresenter {
         let whippedCream = order.whippedCream;
         let hazelnuts = order.hazelnuts;
 
-        if (order.product === 'pancake') {
+        if (order.product !== 'pancake') {
             kingSize = false;
         }
 
@@ -103,5 +103,35 @@ export class SweetPresenterImpl extends SweetPresenter {
             whippedCream: whippedCream,
             hazelnuts: hazelnuts
         });
+    }
+    override buildEmailBody(comment: string): string {
+        const order = this.sweetRepository.order;
+
+        let product = '* ' + order.product;
+
+        if (order.product === 'pancake') {
+            product += order.kingSize ? ' : king size' : ' : normal';
+        }
+        else if (order.product === 'churros') {
+            product += ' : ' + order.churrosCount;
+        }
+
+        let extras = 'none';
+
+        if (order.whippedCream && order.hazelnuts) {
+            extras = 'whipped cream, hazelnuts';
+        }
+        else if (order.whippedCream) {
+            extras = 'whipped cream';
+        }
+        else if (order.hazelnuts) {
+            extras = 'hazelnuts';
+        }
+
+        return 'My order:\n' +
+            product + '\n' +
+            '* topping : ' + order.topping + '\n' +
+            '* extras : ' + extras + '\n\n' +
+            'My comment:\n' + comment;
     }
 }
