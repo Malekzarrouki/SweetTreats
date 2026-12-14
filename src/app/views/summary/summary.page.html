@@ -1,62 +1,148 @@
-<ion-content>
-  <ion-grid class="ion-padding">
+<ion-content class="sweet-content">
 
-    <ion-row>
-      <ion-label>Order Summary</ion-label>
+  <ion-grid class="ion-padding sweet-container">
+
+    <!-- Titre principal -->
+    <ion-row class="sweet-header">
+      <ion-label class="sweet-title">
+        Order Summary
+      </ion-label>
+
+      <ion-label class="sweet-subtitle">
+        Check your order before sending!
+      </ion-label>
     </ion-row>
 
-    <ion-row>
-      <ion-label>Product: {{ order.product }}</ion-label>
-    </ion-row>
 
-    @if (order.product === 'pancake') {
+    <!-- Resume de la commande -->
+    <div class="sweet-section">
+
       <ion-row>
-        <ion-label>King Size: {{ order.kingSize }}</ion-label>
+        <ion-label class="section-title">
+          Your Sweet Treat
+        </ion-label>
       </ion-row>
-    }
 
-    @if (order.product === 'churros') {
+      <ion-row class="summary-row">
+        <ion-label>Product</ion-label>
+        <ion-label class="summary-value">
+          {{ order.product }}
+        </ion-label>
+      </ion-row>
+
+      @if (order.product === 'pancake') {
+        <ion-row class="summary-row">
+          <ion-label>Size</ion-label>
+          <ion-label class="summary-value">
+            {{ order.kingSize ? 'King Size' : 'Normal' }}
+          </ion-label>
+        </ion-row>
+      }
+
+      @if (order.product === 'churros') {
+        <ion-row class="summary-row">
+          <ion-label>Portion</ion-label>
+          <ion-label class="summary-value">
+            {{ order.churrosCount }} churros
+          </ion-label>
+        </ion-row>
+      }
+
+      <ion-row class="summary-row">
+        <ion-label>Topping</ion-label>
+        <ion-label class="summary-value">
+          {{ order.topping }}
+        </ion-label>
+      </ion-row>
+
+      <ion-row class="summary-row">
+        <ion-label>Extras</ion-label>
+
+        @if (order.whippedCream && order.hazelnuts) {
+          <ion-label class="summary-value">
+            Whipped Cream, Hazelnuts
+          </ion-label>
+        }
+
+        @if (order.whippedCream && !order.hazelnuts) {
+          <ion-label class="summary-value">
+            Whipped Cream
+          </ion-label>
+        }
+
+        @if (!order.whippedCream && order.hazelnuts) {
+          <ion-label class="summary-value">
+            Hazelnuts
+          </ion-label>
+        }
+
+        @if (!order.whippedCream && !order.hazelnuts) {
+          <ion-label class="summary-value">
+            none
+          </ion-label>
+        }
+      </ion-row>
+
+    </div>
+
+
+    <!-- Prix total -->
+    <div class="sweet-section">
+
+      <ion-row class="total-row">
+        <ion-label class="total-label">
+          Total
+        </ion-label>
+
+        <ion-label class="total-price">
+          {{ totalPrice }} €
+        </ion-label>
+      </ion-row>
+
+    </div>
+
+
+    <!-- Commentaire -->
+    <div class="sweet-section">
+
       <ion-row>
-        <ion-label>Churros: {{ order.churrosCount }}</ion-label>
+        <ion-label class="section-title">
+          Your Comment
+        </ion-label>
       </ion-row>
-    }
 
-    <ion-row>
-      <ion-label>Topping: {{ order.topping }}</ion-label>
-    </ion-row>
+      <ion-row>
+        <ion-input
+          label="My comment"
+          labelPlacement="stacked"
+          [(ngModel)]="comment"
+          ngDefaultControl>
+        </ion-input>
+      </ion-row>
 
-    <ion-row>
-      <ion-label>Whipped Cream: {{ order.whippedCream }}</ion-label>
-    </ion-row>
+    </div>
 
-    <ion-row>
-      <ion-label>Hazelnuts: {{ order.hazelnuts }}</ion-label>
-    </ion-row>
 
-    <ion-row>
-      <ion-label>Total: {{ totalPrice }} €</ion-label>
-    </ion-row>
+    <!-- Boutons -->
+    <div class="sweet-footer">
 
-    <ion-row>
-      <ion-input
-        label="My comment"
-        labelPlacement="stacked"
-        [(ngModel)]="comment"
-        ngDefaultControl>
-      </ion-input>
-    </ion-row>
-
-    <ion-row>
-      <ion-button [href]="mailtoLink">
+      <ion-button
+        expand="block"
+        class="order-button"
+        [href]="mailtoLink">
         Order
       </ion-button>
-    </ion-row>
 
-    <ion-row>
-      <ion-button [routerLink]="['/order']">
+      <ion-button
+        expand="block"
+        fill="outline"
+        class="back-button"
+        [routerLink]="['/order']">
         Back
       </ion-button>
-    </ion-row>
+
+    </div>
 
   </ion-grid>
+
 </ion-content>
