@@ -82,4 +82,20 @@ export class OrderPage {
       hazelnuts: order.hazelnuts,
     });
   }
+  get selectedTopping(): string {
+  return this.sweetPresenter.order.topping;
+  }
+
+  set selectedTopping(topping: string) {
+    const order = this.sweetPresenter.order;
+
+    this.sweetPresenter.updateOrder({
+      product: order.product,
+      kingSize: order.kingSize,
+      churrosCount: order.churrosCount,
+      topping: topping,
+      whippedCream: order.whippedCream,
+      hazelnuts: order.hazelnuts,
+    });
+  }
 }

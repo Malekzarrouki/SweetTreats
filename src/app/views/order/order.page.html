@@ -60,5 +60,33 @@
       <ion-label>Selected: {{ selectedProduct }}</ion-label>
     </ion-row>
 
+    <ion-row>
+      <ion-label>Choose your topping:</ion-label>
+    </ion-row>
+
+    <ion-radio-group [(ngModel)]="selectedTopping">
+
+      <ion-row>
+        <ion-radio value="none">None</ion-radio>
+      </ion-row>
+
+      <ion-row>
+        <ion-radio value="sugar">Sugar</ion-radio>
+      </ion-row>
+
+      <ion-row>
+        <ion-radio value="chocolate">Chocolate</ion-radio>
+      </ion-row>
+
+      <ion-row>
+        <ion-radio
+          value="jam"
+          [disabled]="selectedProduct === 'churros'">
+          Jam
+        </ion-radio>
+      </ion-row>
+
+    </ion-radio-group>
+
   </ion-grid>
 </ion-content>
