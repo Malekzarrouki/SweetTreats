@@ -87,6 +87,29 @@
       </ion-row>
 
     </ion-radio-group>
+    <ion-row>
+      <ion-label>Extras:</ion-label>
+    </ion-row>
+
+    <ion-row>
+      <ion-checkbox
+        labelPlacement="end"
+        [(ngModel)]="whippedCream"
+        [disabled]="selectedProduct === 'churros'"
+        ngDefaultControl>
+        Whipped Cream
+      </ion-checkbox>
+    </ion-row>
+
+    <ion-row>
+      <ion-checkbox
+        labelPlacement="end"
+        [(ngModel)]="hazelnuts"
+        [disabled]="selectedProduct === 'churros'"
+        ngDefaultControl>
+        Hazelnuts
+      </ion-checkbox>
+    </ion-row>
 
   </ion-grid>
 </ion-content>

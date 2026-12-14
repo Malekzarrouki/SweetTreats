@@ -98,4 +98,37 @@ export class OrderPage {
       hazelnuts: order.hazelnuts,
     });
   }
+  get whippedCream(): boolean {
+  return this.sweetPresenter.order.whippedCream;
+  }
+
+  set whippedCream(value: boolean) {
+    const order = this.sweetPresenter.order;
+
+    this.sweetPresenter.updateOrder({
+      product: order.product,
+      kingSize: order.kingSize,
+      churrosCount: order.churrosCount,
+      topping: order.topping,
+      whippedCream: value,
+      hazelnuts: order.hazelnuts,
+    });
+  }
+
+  get hazelnuts(): boolean {
+    return this.sweetPresenter.order.hazelnuts;
+  }
+
+  set hazelnuts(value: boolean) {
+    const order = this.sweetPresenter.order;
+
+    this.sweetPresenter.updateOrder({
+      product: order.product,
+      kingSize: order.kingSize,
+      churrosCount: order.churrosCount,
+      topping: order.topping,
+      whippedCream: order.whippedCream,
+      hazelnuts: value,
+    });
+  }
 }
