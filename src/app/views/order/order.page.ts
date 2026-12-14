@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import {
   IonContent,
   IonGrid,
@@ -9,6 +10,7 @@ import {
   IonRadioGroup,
   IonCheckbox,
   IonButton,
+  IonRouterLink,
 } from '@ionic/angular';
 
 import { SweetPresenter } from '../../presenter/sweet-presenter';
@@ -27,6 +29,8 @@ import { SweetPresenter } from '../../presenter/sweet-presenter';
     IonRadioGroup,
     IonCheckbox,
     IonButton,
+    RouterLink,
+    IonRouterLink
   ],
 })
 export class OrderPage {
@@ -131,7 +135,7 @@ export class OrderPage {
       hazelnuts: value,
     });
   }
-  
+
   get totalPrice(): number {
   return this.sweetPresenter.price;
   }

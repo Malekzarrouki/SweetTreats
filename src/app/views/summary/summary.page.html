@@ -1,0 +1,47 @@
+<ion-content>
+  <ion-grid class="ion-padding">
+
+    <ion-row>
+      <ion-label>Order Summary</ion-label>
+    </ion-row>
+
+    <ion-row>
+      <ion-label>Product: {{ order.product }}</ion-label>
+    </ion-row>
+
+    @if (order.product === 'pancake') {
+      <ion-row>
+        <ion-label>King Size: {{ order.kingSize }}</ion-label>
+      </ion-row>
+    }
+
+    @if (order.product === 'churros') {
+      <ion-row>
+        <ion-label>Churros: {{ order.churrosCount }}</ion-label>
+      </ion-row>
+    }
+
+    <ion-row>
+      <ion-label>Topping: {{ order.topping }}</ion-label>
+    </ion-row>
+
+    <ion-row>
+      <ion-label>Whipped Cream: {{ order.whippedCream }}</ion-label>
+    </ion-row>
+
+    <ion-row>
+      <ion-label>Hazelnuts: {{ order.hazelnuts }}</ion-label>
+    </ion-row>
+
+    <ion-row>
+      <ion-label>Total: {{ totalPrice }} €</ion-label>
+    </ion-row>
+
+    <ion-row>
+      <ion-button [routerLink]="['/order']">
+        Back
+      </ion-button>
+    </ion-row>
+
+  </ion-grid>
+</ion-content>

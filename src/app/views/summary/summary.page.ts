@@ -1,0 +1,39 @@
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import {
+  IonButton,
+  IonContent,
+  IonGrid,
+  IonLabel,
+  IonRouterLink,
+  IonRow,} from '@ionic/angular';
+
+import type { SweetOrder } from '../../data/sweet-order';
+import { SweetPresenter } from '../../presenter/sweet-presenter';
+
+@Component({
+  selector: 'app-summary',
+  templateUrl: './summary.page.html',
+  styleUrls: ['./summary.page.scss'],
+  imports: [
+    RouterLink,
+    IonRouterLink,
+    IonButton,
+    IonContent,
+    IonGrid,
+    IonLabel,
+    IonRow,
+  ],
+})
+export class SummaryPage {
+
+  private sweetPresenter = inject(SweetPresenter);
+
+  get order(): SweetOrder {
+    return this.sweetPresenter.order;
+  }
+
+  get totalPrice(): number {
+    return this.sweetPresenter.price;
+  }
+}
