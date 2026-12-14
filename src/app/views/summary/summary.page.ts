@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import {
   IonButton,
@@ -6,7 +7,9 @@ import {
   IonGrid,
   IonLabel,
   IonRouterLink,
-  IonRow,} from '@ionic/angular';
+  IonRow,
+  IonInput
+} from '@ionic/angular';
 
 import type { SweetOrder } from '../../data/sweet-order';
 import { SweetPresenter } from '../../presenter/sweet-presenter';
@@ -23,6 +26,8 @@ import { SweetPresenter } from '../../presenter/sweet-presenter';
     IonGrid,
     IonLabel,
     IonRow,
+    FormsModule,
+    IonInput,
   ],
 })
 export class SummaryPage {
@@ -36,4 +41,5 @@ export class SummaryPage {
   get totalPrice(): number {
     return this.sweetPresenter.price;
   }
+  comment: string = '';
 }

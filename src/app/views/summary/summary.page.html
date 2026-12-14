@@ -38,6 +38,15 @@
     </ion-row>
 
     <ion-row>
+      <ion-input
+        label="My comment"
+        labelPlacement="stacked"
+        [(ngModel)]="comment"
+        ngDefaultControl>
+      </ion-input>
+    </ion-row>
+
+    <ion-row>
       <ion-button [routerLink]="['/order']">
         Back
       </ion-button>
