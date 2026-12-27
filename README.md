@@ -1,6 +1,6 @@
 # Sweet Treats
 
-Application mobile Android pour composer et commander une pâtisserie.
+Application mobile pour composer et commander une pâtisserie.
 
 ## Fonctionnalités
 Choix entre pancake, gaufre et churros
